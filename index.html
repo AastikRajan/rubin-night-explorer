@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05070D" />
+    <meta name="color-scheme" content="dark" />
+    <title>Rubin Night Explorer — what changed in the sky</title>
+    <meta
+      name="description"
+      content="A rotating celestial sphere of real transient alerts from the ZTF sky survey via the ALeRCE broker. Click a point for its real lightcurve, then triage it yourself against the broker's own classification."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rubin Night Explorer — what changed in the sky" />
+    <meta
+      property="og:description"
+      content="Real transient alerts on a rotating celestial sphere. Click a point for its lightcurve, then triage it against the broker's own call."
+    />
+    <meta property="og:url" content="https://aastikrajan.github.io/rubin-night-explorer/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rubin Night Explorer — what changed in the sky" />
+    <meta
+      name="twitter:description"
+      content="Real transient alerts on a rotating celestial sphere, with real lightcurves and a broker-triage game."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2305070D'/%3E%3Ccircle cx='50' cy='50' r='23' fill='none' stroke='%23FF6A3D' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF6A3D'/%3E%3Cpath d='M50 6v20M50 74v20M6 50h20M74 50h20' stroke='%23FF6A3D' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
+
+    <div id="ui">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="23" fill="none" stroke="currentColor" stroke-width="4" />
+            <circle cx="50" cy="50" r="5" fill="currentColor" />
+            <path d="M50 6v20M50 74v20M6 50h20M74 50h20" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <div class="brand-text">
+            <h1>Rubin Night Explorer</h1>
+            <p class="tagline">what changed in the sky</p>
+          </div>
+        </div>
+        <dl class="readout">
+          <div><dt>alerts</dt><dd id="readout-count">—</dd></div>
+          <div><dt>refreshed</dt><dd id="readout-date">—</dd></div>
+          <div><dt>source</dt><dd>ZTF · ALeRCE broker</dd></div>
+        </dl>
+      </header>
+
+      <p class="hint" id="hint">drag to orbit &middot; scroll to zoom &middot; click a point</p>
+
+      <ul class="legend" id="legend" aria-label="Alert categories"></ul>
+
+      <button class="triage-launch" id="triage-launch" type="button">
+        <span class="triage-launch-dot" aria-hidden="true"></span>
+        Triage mode
+      </button>
+
+      <section class="panel" id="panel" hidden>
+        <button class="panel-close" id="panel-close" type="button" aria-label="Close panel">&times;</button>
+        <div class="panel-body" id="panel-body"></div>
+      </section>
+
+      <section class="triage" id="triage" hidden aria-label="Triage mode"></section>
+
+      <div class="about" id="about">
+        <button class="about-toggle" id="about-toggle" type="button" aria-expanded="false">About this data</button>
+        <div class="about-body" id="about-body" hidden></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
