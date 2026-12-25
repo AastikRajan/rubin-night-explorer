@@ -33,8 +33,8 @@ python scripts/fetch-snapshot.py
 ```
 
 See the "About this data" disclosure in the app for the exact endpoints, query, and count.
-Fink (`fink-portal.org`), the brief's first-choice broker, was unreachable at build time
-(connection timeouts on every attempt); ALeRCE was the documented, verified fallback.
+Fink (`fink-portal.org`), another alert broker, was tried first but could not be reached when the
+snapshot was made (connection timeouts), so the data come from ALeRCE.
 
 ## Development
 

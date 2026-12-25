@@ -3,10 +3,9 @@
 Fetch a snapshot of real transient alerts from the ALeRCE broker (ZTF alert
 stream) and write a static JSON file the site renders at build time.
 
-Why ALeRCE and not Fink: the brief's first-choice source (fink-portal.org)
-was unreachable from this environment at build time (connection timeouts on
-every attempt, both direct and via proxy). ALeRCE (https://alerce.online) is
-the documented, public, token-free fallback used instead: it is an official
+Why ALeRCE and not Fink: Fink (fink-portal.org) was tried first but could not
+be reached when the snapshot was made (connection timeouts, direct and via
+proxy). ALeRCE (https://alerce.online) is public and needs no token: it is an official
 Rubin Observatory / LSST community alert broker that has processed the ZTF
 alert stream in real time since 2019, using the same classification
 pipeline design it now also runs for Rubin's live alert stream.
